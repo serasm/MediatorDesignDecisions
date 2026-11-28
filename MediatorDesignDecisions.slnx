@@ -1,11 +1,13 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/Mediator.Baseline/Mediator.Baseline.csproj" />
+    <Project Path="src/Mediator.ClosurePipeline/Mediator.ClosurePipeline.csproj" />
     <Project Path="src/Mediator.Core/Mediator.Core.csproj" />
     <Project Path="src/Mediator.HandlerInvokerCache/Mediator.HandlerInvokerCache.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Mediator.Baseline.Tests/Mediator.Baseline.Tests.csproj" />
+    <Project Path="tests/Mediator.ClosurePipeline.Tests/Mediator.ClosurePipeline.Tests.csproj" />
     <Project Path="tests/Mediator.HandlerInvokerCache.Tests/Mediator.HandlerInvokerCache.Tests.csproj" />
   </Folder>
 </Solution>
