@@ -1,5 +1,9 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/Mediator.Baseline/Mediator.Baseline.csproj" />
     <Project Path="src/Mediator.Core/Mediator.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Mediator.Baseline.Tests/Mediator.Baseline.Tests.csproj" />
   </Folder>
 </Solution>
