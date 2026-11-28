@@ -18,8 +18,8 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
-      - run: dotnet restore MediatorDesignDecisions.sln
-      - run: dotnet build MediatorDesignDecisions.sln --configuration Release --no-restore
+      - run: dotnet restore MediatorDesignDecisions.slnx
+      - run: dotnet build MediatorDesignDecisions.slnx --configuration Release --no-restore
 
       - name: Run tests with coverage
         run: |
