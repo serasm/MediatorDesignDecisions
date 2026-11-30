@@ -12,7 +12,7 @@ WarmupCount=0
 ```
 | Method                      | Mean      | Error     | StdDev    | Ratio | RatioSD | Allocated | Alloc Ratio |
 |---------------------------- |----------:|----------:|----------:|------:|--------:|----------:|------------:|
-| Basic                       |  5.417 ms | 0.4284 ms | 0.4007 ms |  1.00 |    0.09 |    1152 B |        1.00 |
-| HandlersCache               | 11.016 ms | 0.8254 ms | 0.7721 ms |  2.04 |    0.19 |     160 B |        0.14 |
-| PipelineOptimization        | 14.626 ms | 0.7019 ms | 0.6566 ms |  2.71 |    0.20 |     232 B |        0.20 |
-| PipelineFactoryOptimization | 15.271 ms | 2.4681 ms | 2.3087 ms |  2.83 |    0.45 |     232 B |        0.20 |
+| Baseline                       |  5.417 ms | 0.4284 ms | 0.4007 ms |  1.00 |    0.09 |    1152 B |        1.00 |
+| HandlerInvokerCache               | 11.016 ms | 0.8254 ms | 0.7721 ms |  2.04 |    0.19 |     160 B |        0.14 |
+| ClosurePipeline        | 14.626 ms | 0.7019 ms | 0.6566 ms |  2.71 |    0.20 |     232 B |        0.20 |
+| ReentrantPipeline | 15.271 ms | 2.4681 ms | 2.3087 ms |  2.83 |    0.45 |     232 B |        0.20 |
