@@ -68,16 +68,16 @@ public class SendRequest
     }
 
     [Benchmark(Baseline = true)]
-    public Task<int> Basic() => _baseline.SendAsync(_request, CancellationToken.None);
+    public Task<int> Baseline() => _baseline.SendAsync(_request, CancellationToken.None);
 
     [Benchmark]
-    public Task<int> HandlersCache() => _handlerInvokerCache.SendAsync(_request, CancellationToken.None);
+    public Task<int> HandlerInvokerCache() => _handlerInvokerCache.SendAsync(_request, CancellationToken.None);
 
     [Benchmark]
-    public Task<int> PipelineOptimization() => _closurePipeline.SendAsync(_request, CancellationToken.None);
+    public Task<int> ClosurePipeline() => _closurePipeline.SendAsync(_request, CancellationToken.None);
 
     [Benchmark]
-    public Task<int> PipelineFactoryOptimization() => _reentrantPipeline.SendAsync(_request, CancellationToken.None);
+    public Task<int> ReentrantPipeline() => _reentrantPipeline.SendAsync(_request, CancellationToken.None);
 
     [Benchmark]
     public Task<int> DirectViaInterface() => _handlerViaInterface.HandleAsync(_request, CancellationToken.None);
