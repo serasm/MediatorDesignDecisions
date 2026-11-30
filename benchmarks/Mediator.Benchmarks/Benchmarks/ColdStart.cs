@@ -41,14 +41,14 @@ public class ColdStart
     public void Cleanup() => _provider.Dispose();
 
     [Benchmark(Baseline = true)]
-    public Task<int> Basic() => _baseline.SendAsync<int>(_request, CancellationToken.None);
+    public Task<int> Baseline() => _baseline.SendAsync<int>(_request, CancellationToken.None);
 
     [Benchmark]
-    public Task<int> HandlersCache() => _handlerInvokerCache.SendAsync<int>(_request, CancellationToken.None);
+    public Task<int> HandlersInvokerCache() => _handlerInvokerCache.SendAsync<int>(_request, CancellationToken.None);
 
     [Benchmark]
-    public Task<int> PipelineOptimization() => _closurePipeline.SendAsync<int>(_request, CancellationToken.None);
+    public Task<int> ClosurePipeline() => _closurePipeline.SendAsync<int>(_request, CancellationToken.None);
 
     [Benchmark]
-    public Task<int> PipelineFactoryOptimization() => _reentrantPipeline.SendAsync<int>(_request, CancellationToken.None);
+    public Task<int> ReeentrantPipeline() => _reentrantPipeline.SendAsync<int>(_request, CancellationToken.None);
 }

@@ -49,8 +49,8 @@ public class PipelineBehaviors
     public void Cleanup() => _provider.Dispose();
 
     [Benchmark(Baseline = true)]
-    public Task<int> PipelineOptimization() => _closurePipeline.SendAsync(_request, CancellationToken.None);
+    public Task<int> ClosurePipeline() => _closurePipeline.SendAsync(_request, CancellationToken.None);
 
     [Benchmark]
-    public Task<int> PipelineFactoryOptimization() => _reentrantPipeline.SendAsync(_request, CancellationToken.None);
+    public Task<int> ReentrantPipeline() => _reentrantPipeline.SendAsync(_request, CancellationToken.None);
 }
