@@ -63,3 +63,9 @@ Characteristics:
 - More explicit control flow
 - Larger allocation footprint
 - Slower than ClosurePipeline
+
+## Final Conclusion
+
+If pipeline behaviors are not required, HandlerInvokerCache provides the best balance between complexity and performance.
+
+If pipeline behaviors are required, ClosurePipeline is the preferred implementation based on benchmark results.
