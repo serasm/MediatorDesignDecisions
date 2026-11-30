@@ -1,0 +1,44 @@
+# ADR-003: Introduce ClosurePipeline
+
+## Status
+
+Accepted
+
+## Context
+
+The mediator needed support for pipeline behaviors similar to those used in MediatR.
+
+A middleware-like execution chain was required.
+
+## Decision
+
+Implement pipeline execution using closures.
+
+Core concept:
+
+```csharp
+Task<TResponse> Next()
+{
+    index++;
+
+    return ...
+}
+```
+
+The next step in the chain is represented by a captured delegate.
+
+## Advantages
+
+- Compact implementation
+- Easy to understand
+- Low allocation cost
+- Strong benchmark results
+
+## Disadvantages
+
+- Relies on compiler-generated closures
+- Less explicit execution model
+
+## Outcome
+
+ClosurePipeline became the reference implementation for all pipeline-related benchmarks.
