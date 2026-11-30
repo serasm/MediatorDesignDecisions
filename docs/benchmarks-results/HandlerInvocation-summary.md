@@ -12,7 +12,7 @@ Results of the `HandlerInvocation` benchmark aggregated over four independent ru
 | Runtime | .NET 10.0.14, X64 RyuJIT x86-64-v4 |
 | SDK | .NET SDK 10.0.114 |
 | Job settings | `IterationCount=30`, `LaunchCount=5`, `WarmupCount=10` |
-| Baseline | `DirectViaInterface` |
+| Reference method | `DirectViaInterface` |
 
 All four runs used the same hardware, runtime and job configuration, so the numbers are directly comparable.
 
