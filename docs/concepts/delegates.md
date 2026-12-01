@@ -3,7 +3,7 @@
 A delegate is a type-safe function pointer.
 
 Project example:
-```
+```csharp
 Func<
     object,
     IRequest<TResponse>,
