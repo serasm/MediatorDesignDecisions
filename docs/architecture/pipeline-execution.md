@@ -12,10 +12,11 @@ Handler
 Execute them in order and allow each behavior to invoke the next step.
 
 Result:
-
-P1
- └─ P2
-     └─ P3
-         └─ Handler
+```mermaid
+flowchart LP
+ P1["P1"] --> P2["P2"]
+ P2 --> P3["P3"]
+ P3 --> H["Handler"]
+```
 
 The difference is how "next" is represented.
