@@ -3,7 +3,7 @@
 A closure appears when a lambda captures variables from an outer scope.
 
 Example:
-```
+```csharp
 int index = -1;
 
 Task<TResponse> Next()
