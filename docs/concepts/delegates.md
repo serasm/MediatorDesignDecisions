@@ -3,12 +3,13 @@
 A delegate is a type-safe function pointer.
 
 Project example:
-
+```
 Func<
     object,
     IRequest<TResponse>,
     CancellationToken,
     Task<TResponse>>
+```
 
 The mediator stores compiled delegates in cache and reuses them for every request.
 
