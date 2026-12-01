@@ -3,7 +3,7 @@
 A closure appears when a lambda captures variables from an outer scope.
 
 Example:
-
+```
 int index = -1;
 
 Task<TResponse> Next()
@@ -12,6 +12,7 @@ Task<TResponse> Next()
 
     return ...
 }
+```
 
 The compiler generates an object to store captured variables.
 
