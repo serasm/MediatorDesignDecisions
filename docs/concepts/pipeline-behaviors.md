@@ -15,15 +15,13 @@ Common examples:
 
 ## Conceptual Flow
 
-Request
-↓
-Pipeline 1
-↓
-Pipeline 2
-↓
-Pipeline 3
-↓
-Handler
+```mermaid
+flowchart LR
+    Req["Request"] --> P1["Pipeline 1"]
+    P1 --> P2["Pipeline 2"]
+    P2 --> P3["Pipeline 3"]
+    P3 --> H["Handler"]
+```
 
 Each pipeline receives a delegate representing the next step in the chain.
 
