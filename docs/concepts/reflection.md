@@ -4,11 +4,13 @@ Reflection allows inspecting and invoking members at runtime.
 
 Project example:
 
+```csharp
 var handleMethod = handlerType.GetMethod("HandleAsync");
 
 var result = handleMethod.Invoke(
     handler,
     parameters);
+```
 
 Advantages:
 
