@@ -1,54 +1,109 @@
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Engines;
-using Mediator.Baseline;
-using Mediator.Benchmarks.TestData;
-using Mediator.ClosurePipeline;
-using Mediator.Core;
-using Mediator.Core.Requests;
-using Mediator.HandlerInvokerCache;
-using Mediator.ReentrantPipeline;
 using Microsoft.Extensions.DependencyInjection;
+
+using ICustomMediator = Mediator.Core.IMediator;
+using IMediatRMediator = MediatR.IMediator;
 
 namespace Mediator.Benchmarks.Benchmarks;
 
 [MemoryDiagnoser]
-[SimpleJob(RunStrategy.ColdStart, launchCount: 15, warmupCount: 0, iterationCount: 1)]
+[RankColumn]
+[SimpleJob(
+    RunStrategy.ColdStart,
+    launchCount: 15,
+    warmupCount: 0,
+    iterationCount: 1)]
 public class ColdStart
 {
     private ServiceProvider _provider = null!;
-    private IMediator _baseline = null!;
-    private IMediator _handlerInvokerCache = null!;
-    private IMediator _closurePipeline = null!;
-    private IMediator _reentrantPipeline = null!;
-    private readonly ColdStartTestRequest _request = new();
+
+    private ICustomMediator _baseline = null!;
+    private ICustomMediator _handlerInvokerCache = null!;
+    private ICustomMediator _closurePipeline = null!;
+    private ICustomMediator _reentrantPipeline = null!;
+    private IMediatRMediator _mediatR = null!;
+
+    private readonly TestData.CustomMediator.ColdStartTestRequest
+        _customRequest = new();
+
+    private readonly TestData.MediatrMediator.ColdStartTestRequest
+        _mediatRRequest = new();
 
     [GlobalSetup]
     public void Setup()
     {
         var services = new ServiceCollection();
-        services.AddSingleton<IRequestHandler<ColdStartTestRequest, int>, ColdStartTestRequestHandler>();
+
+        services.AddSingleton<
+            Mediator.Core.Requests.IRequestHandler<
+                TestData.CustomMediator.ColdStartTestRequest,
+                int>,
+            TestData.CustomMediator.ColdStartTestRequestHandler>();
+
+        services.AddSingleton<
+            MediatR.IRequestHandler<
+                TestData.MediatrMediator.ColdStartTestRequest,
+                int>,
+            TestData.MediatrMediator.ColdStartTestRequestHandler>();
+
         _provider = services.BuildServiceProvider();
 
-        _baseline = new MediatorBaseline(_provider);
-        _handlerInvokerCache = new MediatorHandlerInvokerCache(_provider);
-        _closurePipeline = new MediatorClosurePipeline(
-            _provider, new Mediator.ClosurePipeline.RequestHandlerInvokerCache(), new Mediator.ClosurePipeline.PipelineFactory());
-        _reentrantPipeline = new MediatorReentrantPipeline(
-            _provider, new Mediator.ReentrantPipeline.RequestHandlerInvokerCache(), new Mediator.ReentrantPipeline.PipelineFactory());
+        _baseline =
+            new Mediator.Baseline.MediatorBaseline(_provider);
+
+        _handlerInvokerCache =
+            new Mediator.HandlerInvokerCache.MediatorHandlerInvokerCache(_provider);
+
+        _closurePipeline =
+            new Mediator.ClosurePipeline.MediatorClosurePipeline(
+                _provider,
+                new Mediator.ClosurePipeline.RequestHandlerInvokerCache(),
+                new Mediator.ClosurePipeline.PipelineFactory());
+
+        _reentrantPipeline =
+            new Mediator.ReentrantPipeline.MediatorReentrantPipeline(
+                _provider,
+                new Mediator.ReentrantPipeline.RequestHandlerInvokerCache(),
+                new Mediator.ReentrantPipeline.PipelineFactory());
+
+        _mediatR =
+            new MediatR.Mediator(_provider);
     }
 
     [GlobalCleanup]
-    public void Cleanup() => _provider.Dispose();
+    public void Cleanup()
+    {
+        _provider.Dispose();
+    }
 
     [Benchmark(Baseline = true)]
-    public Task<int> Baseline() => _baseline.SendAsync<int>(_request, CancellationToken.None);
+    public Task<int> Baseline()
+        => _baseline.SendAsync<int>(
+            _customRequest,
+            CancellationToken.None);
 
     [Benchmark]
-    public Task<int> HandlersInvokerCache() => _handlerInvokerCache.SendAsync<int>(_request, CancellationToken.None);
+    public Task<int> HandlerInvokerCache()
+        => _handlerInvokerCache.SendAsync<int>(
+            _customRequest,
+            CancellationToken.None);
 
     [Benchmark]
-    public Task<int> ClosurePipeline() => _closurePipeline.SendAsync<int>(_request, CancellationToken.None);
+    public Task<int> ClosurePipeline()
+        => _closurePipeline.SendAsync<int>(
+            _customRequest,
+            CancellationToken.None);
 
     [Benchmark]
-    public Task<int> ReeentrantPipeline() => _reentrantPipeline.SendAsync<int>(_request, CancellationToken.None);
+    public Task<int> ReentrantPipeline()
+        => _reentrantPipeline.SendAsync<int>(
+            _customRequest,
+            CancellationToken.None);
+
+    [Benchmark]
+    public Task<int> MediatR()
+        => _mediatR.Send(
+            _mediatRRequest,
+            CancellationToken.None);
 }

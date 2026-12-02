@@ -19,4 +19,11 @@
       <PackageReference Include="MediatR" Version="15.0.0" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Compile Remove="Benchmarks\FirstInvocation.cs" />
+      <Compile Remove="Benchmarks\FirstRequest.cs" />
+      <Compile Remove="Benchmarks\WarmStart.cs" />
+      <Compile Remove="Benchmarks\ConcurrentSend.cs" />
+    </ItemGroup>
+
 </Project>
