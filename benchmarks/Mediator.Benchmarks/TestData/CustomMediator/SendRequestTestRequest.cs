@@ -1,6 +1,6 @@
 using Mediator.Core.Requests;
 
-namespace Mediator.Benchmarks.TestData;
+namespace Mediator.Benchmarks.TestData.CustomMediator;
 
 public sealed record SendRequestTestRequest() : IRequest<int>;
 
