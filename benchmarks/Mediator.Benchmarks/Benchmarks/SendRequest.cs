@@ -9,7 +9,7 @@ namespace Mediator.Benchmarks.Benchmarks;
 [MemoryDiagnoser]
 [RankColumn]
 [SimpleJob(warmupCount: 8, iterationCount: 25, launchCount: 5)]
-public class SendRequest
+public class SendRequest : MediatorBenchmarkBase
 {
     [Params(
         ServiceLifetime.Singleton,
@@ -39,7 +39,16 @@ public class SendRequest
     [GlobalSetup]
     public void Setup()
     {
+        base.GlobalSetup();
         var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddMediatR(cfg =>
+        {
+            cfg.RegisterServicesFromAssemblyContaining<
+                TestData.MediatrMediator.SendRequestTestRequest>();
+            cfg.Lifetime = HandlerLifetime;
+            cfg.LicenseKey = base.LicenseKey;
+        });
 
         services.Add(
             new ServiceDescriptor(
@@ -85,8 +94,7 @@ public class SendRequest
                 new Mediator.ReentrantPipeline.RequestHandlerInvokerCache(),
                 new Mediator.ReentrantPipeline.PipelineFactory());
 
-        _mediatR =
-            new MediatR.Mediator(provider);
+        _mediatR = provider.GetRequiredService<IMediatRMediator>();
 
         _handlerViaInterface =
             new TestData.CustomMediator.SendRequestTestRequestHandler();

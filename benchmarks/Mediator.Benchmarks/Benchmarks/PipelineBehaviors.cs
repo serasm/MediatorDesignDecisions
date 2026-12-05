@@ -2,14 +2,14 @@ using BenchmarkDotNet.Attributes;
 using Microsoft.Extensions.DependencyInjection;
 
 using ICustomMediator = Mediator.Core.IMediator;
-using IMediatRMediator = MediatR.Mediator;
+using IMediatRMediator = MediatR.IMediator;
 
 namespace Mediator.Benchmarks.Benchmarks;
 
 [MemoryDiagnoser]
 [RankColumn]
 [SimpleJob(warmupCount: 5, iterationCount: 25, launchCount: 8)]
-public class PipelineBehaviors
+public class PipelineBehaviors : MediatorBenchmarkBase
 {
     [Params(0, 1, 3, 10, 20, 50, 100)]
     public int PipelineCount { get; set; }
@@ -29,6 +29,7 @@ public class PipelineBehaviors
     [GlobalSetup]
     public void Setup()
     {
+        base.GlobalSetup();
         var services = new ServiceCollection();
 
         // Custom mediator
@@ -49,6 +50,14 @@ public class PipelineBehaviors
         }
 
         // MediatR
+        services.AddLogging();
+        services.AddMediatR(cfg =>
+        {
+            cfg.RegisterServicesFromAssemblyContaining<
+                TestData.MediatrMediator.SendRequestTestRequest>();
+            cfg.Lifetime = ServiceLifetime.Singleton;
+            cfg.LicenseKey = base.LicenseKey;
+        });
 
         services.AddSingleton<
             MediatR.IRequestHandler<
@@ -79,8 +88,7 @@ public class PipelineBehaviors
                 new Mediator.ReentrantPipeline.RequestHandlerInvokerCache(),
                 new Mediator.ReentrantPipeline.PipelineFactory());
 
-        _mediatR =
-            new MediatR.Mediator(_provider);
+        _mediatR = _provider.GetRequiredService<IMediatRMediator>();
 
         // Warmup
 

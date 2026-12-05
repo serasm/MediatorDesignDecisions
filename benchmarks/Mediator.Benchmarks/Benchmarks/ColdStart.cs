@@ -14,7 +14,7 @@ namespace Mediator.Benchmarks.Benchmarks;
     launchCount: 15,
     warmupCount: 0,
     iterationCount: 1)]
-public class ColdStart
+public class ColdStart : MediatorBenchmarkBase
 {
     private ServiceProvider _provider = null!;
 
@@ -33,7 +33,16 @@ public class ColdStart
     [GlobalSetup]
     public void Setup()
     {
+        base.GlobalSetup();
         var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddMediatR(cfg =>
+        {
+            cfg.RegisterServicesFromAssemblyContaining<
+                TestData.MediatrMediator.SendRequestTestRequest>();
+            cfg.Lifetime = ServiceLifetime.Singleton;
+            cfg.LicenseKey = base.LicenseKey;
+        });
 
         services.AddSingleton<
             Mediator.Core.Requests.IRequestHandler<
@@ -67,8 +76,7 @@ public class ColdStart
                 new Mediator.ReentrantPipeline.RequestHandlerInvokerCache(),
                 new Mediator.ReentrantPipeline.PipelineFactory());
 
-        _mediatR =
-            new MediatR.Mediator(_provider);
+        _mediatR = _provider.GetRequiredService<IMediatRMediator>();
     }
 
     [GlobalCleanup]
