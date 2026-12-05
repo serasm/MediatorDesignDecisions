@@ -24,6 +24,7 @@ public class SendRequest : MediatorBenchmarkBase
     private ICustomMediator _handlerInvokerCache = null!;
     private ICustomMediator _closurePipeline = null!;
     private ICustomMediator _reentrantPipeline = null!;
+    private ICustomMediator _typedEntry = null!;
     private IMediatRMediator _mediatR = null!;
 
     private Mediator.Core.Requests.IRequestHandler<
@@ -94,6 +95,12 @@ public class SendRequest : MediatorBenchmarkBase
                 new Mediator.ReentrantPipeline.RequestHandlerInvokerCache(),
                 new Mediator.ReentrantPipeline.PipelineFactory());
 
+        _typedEntry =
+            new Mediator.TypedEntry.MediatorTypedEntry(
+                provider,
+                new Mediator.TypedEntry.RequestEntryCache(
+                    new Mediator.TypedEntry.RequestEntryFactory()));
+
         _mediatR = provider.GetRequiredService<IMediatRMediator>();
 
         _handlerViaInterface =
@@ -112,6 +119,11 @@ public class SendRequest : MediatorBenchmarkBase
             .GetResult();
 
         _reentrantPipeline
+            .SendAsync(_customRequest, CancellationToken.None)
+            .GetAwaiter()
+            .GetResult();
+
+        _typedEntry
             .SendAsync(_customRequest, CancellationToken.None)
             .GetAwaiter()
             .GetResult();
@@ -150,6 +162,12 @@ public class SendRequest : MediatorBenchmarkBase
     [Benchmark]
     public Task<int> ReentrantPipeline()
         => _reentrantPipeline.SendAsync(
+            _customRequest,
+            CancellationToken.None);
+
+    [Benchmark]
+    public Task<int> TypedEntry()
+        => _typedEntry.SendAsync(
             _customRequest,
             CancellationToken.None);
 

@@ -22,6 +22,7 @@ public class ColdStart : MediatorBenchmarkBase
     private ICustomMediator _handlerInvokerCache = null!;
     private ICustomMediator _closurePipeline = null!;
     private ICustomMediator _reentrantPipeline = null!;
+    private ICustomMediator _typedEntry = null!;
     private IMediatRMediator _mediatR = null!;
 
     private readonly TestData.CustomMediator.ColdStartTestRequest
@@ -76,6 +77,12 @@ public class ColdStart : MediatorBenchmarkBase
                 new Mediator.ReentrantPipeline.RequestHandlerInvokerCache(),
                 new Mediator.ReentrantPipeline.PipelineFactory());
 
+        _typedEntry =
+            new Mediator.TypedEntry.MediatorTypedEntry(
+                _provider,
+                new Mediator.TypedEntry.RequestEntryCache(
+                    new Mediator.TypedEntry.RequestEntryFactory()));
+
         _mediatR = _provider.GetRequiredService<IMediatRMediator>();
     }
 
@@ -106,6 +113,12 @@ public class ColdStart : MediatorBenchmarkBase
     [Benchmark]
     public Task<int> ReentrantPipeline()
         => _reentrantPipeline.SendAsync<int>(
+            _customRequest,
+            CancellationToken.None);
+
+    [Benchmark]
+    public Task<int> TypedEntry()
+        => _typedEntry.SendAsync<int>(
             _customRequest,
             CancellationToken.None);
 

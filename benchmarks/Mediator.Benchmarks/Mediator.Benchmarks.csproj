@@ -13,6 +13,7 @@
       <ProjectReference Include="..\..\src\Mediator.ClosurePipeline\Mediator.ClosurePipeline.csproj" />
       <ProjectReference Include="..\..\src\Mediator.HandlerInvokerCache\Mediator.HandlerInvokerCache.csproj" />
       <ProjectReference Include="..\..\src\Mediator.ReentrantPipeline\Mediator.ReentrantPipeline.csproj" />
+      <ProjectReference Include="..\..\tests\Mediator.TypedEntry.Tests\Mediator.TypedEntry.Tests.csproj" />
     </ItemGroup>
 
     <ItemGroup>
