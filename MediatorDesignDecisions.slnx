@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/benchmarks/">
     <Project Path="benchmarks/Mediator.Benchmarks/Mediator.Benchmarks.csproj" />
+    <Project Path="benchmarks/Mediator.ColdStartLab/Mediator.ColdStartLab.csproj" />
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/Mediator.Baseline/Mediator.Baseline.csproj" />

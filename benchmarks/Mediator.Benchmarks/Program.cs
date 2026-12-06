@@ -15,7 +15,7 @@ class Program
         typeof(SendRequest),
         typeof(PipelineBehaviors),
         typeof(ColdStart),
-        typeof(HandlerInvocation)
+        //typeof(HandlerInvocation)
     };
 
     static void Main(string[] args)
