@@ -1,0 +1,20 @@
+```
+
+BenchmarkDotNet v0.15.8, Linux CachyOS
+AMD Ryzen 9 5900X, 1 CPU, 24 logical and 12 physical cores
+.NET SDK 10.0.114
+  [Host]     : .NET 10.0.14 (10.0.14, 42.42.42.42424), X64 RyuJIT x86-64-v3
+  Job-RUCBQY : .NET 10.0.14 (10.0.14, 42.42.42.42424), X64 RyuJIT x86-64-v3
+
+IterationCount=1  LaunchCount=15  RunStrategy=ColdStart  
+WarmupCount=0  
+
+```
+| Method              | Mean        | Error     | StdDev    | Ratio | RatioSD | Rank | Allocated | Alloc Ratio |
+|-------------------- |------------:|----------:|----------:|------:|--------:|-----:|----------:|------------:|
+| Baseline            |    871.7 μs |   7.39 μs |   6.91 μs |  1.00 |    0.01 |    1 |    1152 B |        1.00 |
+| HandlerInvokerCache |  7,809.6 μs | 447.83 μs | 418.90 μs |  8.96 |    0.47 |    5 |     160 B |        0.14 |
+| ClosurePipeline     |  4,368.3 μs | 336.91 μs | 315.15 μs |  5.01 |    0.35 |    4 |     160 B |        0.14 |
+| ReentrantPipeline   | 10,435.5 μs | 375.48 μs | 351.23 μs | 11.97 |    0.40 |    6 |     232 B |        0.20 |
+| TypedEntry          |  1,700.0 μs | 185.90 μs | 173.89 μs |  1.95 |    0.19 |    3 |      72 B |        0.06 |
+| MediatR             |  1,570.3 μs |  91.78 μs |  85.85 μs |  1.80 |    0.10 |    2 |     240 B |        0.21 |

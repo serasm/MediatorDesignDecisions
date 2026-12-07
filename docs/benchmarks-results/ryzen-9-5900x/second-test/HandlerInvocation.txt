@@ -1,0 +1,18 @@
+```
+
+BenchmarkDotNet v0.15.8, Linux CachyOS
+AMD Ryzen 9 5900X, 1 CPU, 24 logical and 12 physical cores
+.NET SDK 10.0.114
+  [Host]     : .NET 10.0.14 (10.0.14, 42.42.42.42424), X64 RyuJIT x86-64-v3
+  Job-HKVPMI : .NET 10.0.14 (10.0.14, 42.42.42.42424), X64 RyuJIT x86-64-v3
+
+IterationCount=30  LaunchCount=5  WarmupCount=10  
+
+```
+| Method                  | Mean      | Error     | StdDev    | Median    | Ratio | RatioSD | Rank | Gen0   | Allocated | Alloc Ratio |
+|------------------------ |----------:|----------:|----------:|----------:|------:|--------:|-----:|-------:|----------:|------------:|
+| DirectViaInterface      |  5.272 ns | 0.5020 ns | 1.8122 ns |  4.371 ns |  1.08 |    0.45 |    2 | 0.0043 |      72 B |        1.00 |
+| Direct                  |  4.222 ns | 0.0253 ns | 0.0910 ns |  4.218 ns |  0.87 |    0.20 |    1 | 0.0043 |      72 B |        1.00 |
+| Reflection              | 33.185 ns | 0.2472 ns | 0.8924 ns | 32.897 ns |  6.83 |    1.57 |    5 | 0.0081 |     136 B |        1.89 |
+| InvokeWithExpression    |  6.608 ns | 0.0253 ns | 0.0911 ns |  6.609 ns |  1.36 |    0.31 |    3 | 0.0043 |      72 B |        1.00 |
+| InvokeWithMethodInvoker | 15.729 ns | 0.3172 ns | 1.1532 ns | 15.245 ns |  3.24 |    0.78 |    4 | 0.0057 |      96 B |        1.33 |
