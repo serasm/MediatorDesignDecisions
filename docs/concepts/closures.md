@@ -22,6 +22,9 @@ Captured variables:
 - pipelines
 - request
 - handler
+- cancellation token
+
+depending on the implementation.
 
 ClosurePipeline relies on this mechanism to model pipeline execution.
 
