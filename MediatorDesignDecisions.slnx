@@ -8,11 +8,14 @@
     <Project Path="src/Mediator.Core/Mediator.Core.csproj" />
     <Project Path="src/Mediator.HandlerInvokerCache/Mediator.HandlerInvokerCache.csproj" />
     <Project Path="src/Mediator.ReentrantPipeline/Mediator.ReentrantPipeline.csproj" />
+    <Project Path="src/Mediator.TypedEntry/Mediator.TypedEntry.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Mediator.Baseline.Tests/Mediator.Baseline.Tests.csproj" />
     <Project Path="tests/Mediator.ClosurePipeline.Tests/Mediator.ClosurePipeline.Tests.csproj" />
+    <Project Path="tests/Mediator.Comparison.Tests/Mediator.Comparison.Tests.csproj" />
     <Project Path="tests/Mediator.HandlerInvokerCache.Tests/Mediator.HandlerInvokerCache.Tests.csproj" />
     <Project Path="tests/Mediator.ReentrantPipeline.Tests/Mediator.ReentrantPipeline.Tests.csproj" />
+    <Project Path="tests/Mediator.TypedEntry.Tests/Mediator.TypedEntry.Tests.csproj" />
   </Folder>
 </Solution>
