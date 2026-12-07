@@ -90,22 +90,20 @@ Goals:
 
 ---
 
-## Architecture
+### TypedEntry
+The final optimization explored in the project.
 
-```text
-Request
-   |
-   V
-Mediator
-   |
-   +--> HandlerInvokerCache
-   |
-   +--> PipelineFactory
-             |
-             +--> Pipeline Behaviors
-             |
-             +--> Request Handler
-```
+Instead of resolving execution strategy on every request, the mediator creates and caches strongly-typed request entries.
+
+Each entry owns the complete dispatch path for a specific request/response pair and can execute requests without reflection on the hot path.
+
+Goals:
+- Minimize runtime dispatch overhead
+- Reduce memory allocations
+- Improve pipeline scalability
+- Explore the limits of strongly typed execution models
+
+This implementation achieved the best benchmark results across most runtime scenarios.
 
 ---
 
@@ -168,6 +166,8 @@ The largest improvement came from a relatively small architectural change:
 3. Reuse aggressively
 
 Additional layers of optimization produced increasingly smaller gains while increasing implementation complexity.
+
+However, the TypedEntry experiment demonstrated that a more specialized architecture can still deliver measurable benefits when runtime throughput and allocation efficiency are the primary goals.
 
 ---
 
