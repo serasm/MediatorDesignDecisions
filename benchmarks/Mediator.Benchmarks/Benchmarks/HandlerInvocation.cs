@@ -2,6 +2,7 @@ using System.Linq.Expressions;
 using System.Reflection;
 using BenchmarkDotNet.Attributes;
 using Mediator.Benchmarks.TestData;
+using Mediator.Benchmarks.TestData.CustomMediator;
 using Mediator.Core.Requests;
 
 namespace Mediator.Benchmarks.Benchmarks;

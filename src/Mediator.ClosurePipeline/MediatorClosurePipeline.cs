@@ -1,4 +1,5 @@
 using System.Linq.Expressions;
+using System.Reflection;
 using Mediator.Core;
 using Mediator.Core.Pipelines;
 using Mediator.Core.Requests;
@@ -18,7 +19,7 @@ public class MediatorClosurePipeline : IMediator
         _pipelineFactory = pipelineFactory ?? throw new ArgumentNullException(nameof(pipelineFactory));
     }
     
-    public async Task<TResponse> SendAsync<TResponse>(IRequest<TResponse> query, CancellationToken cancellationToken = default)
+    public Task<TResponse> SendAsync<TResponse>(IRequest<TResponse> query, CancellationToken cancellationToken = default)
     {
         var requestType = query.GetType();
         var (handlerType, invokerObj) = _requestHandlerInvokerCache
@@ -33,29 +34,50 @@ public class MediatorClosurePipeline : IMediator
             (Func<IServiceProvider, object, IRequest<TResponse>, CancellationToken, Task<TResponse>>)_pipelineFactory.GetOrAdd(
                 requestType, invoker);
         
-        return await pipelineInvoker(_serviceProvider, handler, query, cancellationToken);
+        return pipelineInvoker(
+            _serviceProvider, 
+            handler, 
+            query, 
+            cancellationToken);
     }
     
+    private static Task<TResponse> InvokeHandler<TRequest, TResponse>(
+        object handler,
+        IRequest<TResponse> request,
+        CancellationToken cancellationToken)
+        where TRequest : IRequest<TResponse>
+    {
+        return ((IRequestHandler<TRequest, TResponse>)handler)
+            .HandleAsync(
+                (TRequest)request,
+                cancellationToken);
+    }
+    
+    private static readonly MethodInfo InvokeHandlerMethod =
+        typeof(MediatorClosurePipeline)
+            .GetMethod(
+                nameof(InvokeHandler),
+                BindingFlags.Static | BindingFlags.NonPublic)
+        ?? throw new InvalidOperationException();
+
     private static (Type QueryHandlerType, Delegate Invoker) BuildRequestHandlerInfo<TResponse>(Type requestType)
     {
-        var responseType = typeof(TResponse);
-        var handlerType = typeof(IRequestHandler<,>).MakeGenericType(requestType, responseType);
-        var handleMethod = handlerType.GetMethod("HandleAsync") 
-                           ?? throw new InvalidOperationException($"No handle method registered for type {handlerType.Name}");
-        
-        var handlerParam = Expression.Parameter(typeof(object), "handler");
-        var requestParam = Expression.Parameter(typeof(IRequest<TResponse>), "request");
-        var ctParam = Expression.Parameter(typeof(CancellationToken), "cancellationToken");
+        var invoker =
+            InvokeHandlerMethod
+                .MakeGenericMethod(
+                    requestType,
+                    typeof(TResponse))
+                .CreateDelegate<
+                    Func<object,
+                        IRequest<TResponse>,
+                        CancellationToken,
+                        Task<TResponse>>>();
 
-        var body = Expression.Call(
-            Expression.Convert(handlerParam, handlerType),
-            handleMethod,
-            Expression.Convert(requestParam, requestType),
-            ctParam);
-        
-        var lambda = Expression.Lambda<Func<object, IRequest<TResponse>, CancellationToken, Task<TResponse>>>(
-            body, handlerParam, requestParam, ctParam);
-
-        return (handlerType, lambda.Compile());
+        return (
+            typeof(IRequestHandler<,>)
+                .MakeGenericType(
+                    requestType,
+                    typeof(TResponse)),
+            invoker);
     }
 }

@@ -1,0 +1,39 @@
+```
+
+BenchmarkDotNet v0.15.8, Linux CachyOS
+AMD Ryzen 9 5900X, 1 CPU, 24 logical and 12 physical cores
+.NET SDK 10.0.114
+  [Host]     : .NET 10.0.14 (10.0.14, 42.42.42.42424), X64 RyuJIT x86-64-v3
+  Job-BKTQSU : .NET 10.0.14 (10.0.14, 42.42.42.42424), X64 RyuJIT x86-64-v3
+
+IterationCount=25  LaunchCount=5  WarmupCount=8  
+
+```
+| Method              | HandlerLifetime | Mean       | Error     | StdDev     | Median     | Ratio | RatioSD | Rank | Gen0   | Allocated | Alloc Ratio |
+|-------------------- |---------------- |-----------:|----------:|-----------:|-----------:|------:|--------:|-----:|-------:|----------:|------------:|
+| **Baseline**            | **Singleton**       | **264.340 ns** | **3.2629 ns** | **10.6856 ns** | **260.456 ns** |  **1.00** |    **0.06** |    **8** | **0.0176** |     **296 B** |        **1.00** |
+| HandlerInvokerCache | Singleton       |  25.697 ns | 0.1038 ns |  0.3357 ns |  25.711 ns |  0.10 |    0.00 |    2 | 0.0057 |      96 B |        0.32 |
+| ClosurePipeline     | Singleton       |  80.619 ns | 0.8518 ns |  2.6916 ns |  81.416 ns |  0.31 |    0.02 |    6 | 0.0043 |      72 B |        0.24 |
+| ReentrantPipeline   | Singleton       |  89.402 ns | 0.6733 ns |  2.1956 ns |  90.044 ns |  0.34 |    0.02 |    7 | 0.0086 |     144 B |        0.49 |
+| TypedEntry          | Singleton       |  28.874 ns | 0.3224 ns |  1.0236 ns |  28.459 ns |  0.11 |    0.01 |    3 | 0.0043 |      72 B |        0.24 |
+| MediatR             | Singleton       |  45.880 ns | 0.4019 ns |  1.3048 ns |  45.185 ns |  0.17 |    0.01 |    4 | 0.0105 |     176 B |        0.59 |
+| DirectViaInterface  | Singleton       |   4.309 ns | 0.0251 ns |  0.0820 ns |   4.306 ns |  0.02 |    0.00 |    1 | 0.0043 |      72 B |        0.24 |
+| ScopeOnly           | Singleton       |  61.479 ns | 1.9157 ns |  6.2194 ns |  59.077 ns |  0.23 |    0.03 |    5 | 0.0162 |     272 B |        0.92 |
+|                     |                 |            |           |            |            |       |         |      |        |           |             |
+| **Baseline**            | **Scoped**          | **292.801 ns** | **1.8645 ns** |  **6.1321 ns** | **294.405 ns** |  **1.00** |    **0.03** |    **7** | **0.0176** |     **296 B** |        **1.00** |
+| HandlerInvokerCache | Scoped          |  44.744 ns | 0.3998 ns |  1.3261 ns |  45.242 ns |  0.15 |    0.01 |    2 | 0.0057 |      96 B |        0.32 |
+| ClosurePipeline     | Scoped          |  98.575 ns | 0.6649 ns |  2.1963 ns |  99.677 ns |  0.34 |    0.01 |    5 | 0.0043 |      72 B |        0.24 |
+| ReentrantPipeline   | Scoped          | 108.760 ns | 0.6996 ns |  2.2813 ns | 109.381 ns |  0.37 |    0.01 |    6 | 0.0086 |     144 B |        0.49 |
+| TypedEntry          | Scoped          |  45.386 ns | 0.1603 ns |  0.5274 ns |  45.297 ns |  0.16 |    0.00 |    2 | 0.0043 |      72 B |        0.24 |
+| MediatR             | Scoped          |  62.752 ns | 0.9658 ns |  3.1217 ns |  61.367 ns |  0.21 |    0.01 |    3 | 0.0105 |     176 B |        0.59 |
+| DirectViaInterface  | Scoped          |   4.319 ns | 0.0260 ns |  0.0852 ns |   4.324 ns |  0.01 |    0.00 |    1 | 0.0043 |      72 B |        0.24 |
+| ScopeOnly           | Scoped          |  88.676 ns | 0.6505 ns |  2.1486 ns |  89.515 ns |  0.30 |    0.01 |    4 | 0.0286 |     480 B |        1.62 |
+|                     |                 |            |           |            |            |       |         |      |        |           |             |
+| **Baseline**            | **Transient**       | **273.769 ns** | **2.1311 ns** |  **6.9489 ns** | **272.819 ns** |  **1.00** |    **0.04** |    **8** | **0.0191** |     **320 B** |        **1.00** |
+| HandlerInvokerCache | Transient       |  28.267 ns | 0.1320 ns |  0.4132 ns |  28.229 ns |  0.10 |    0.00 |    2 | 0.0072 |     120 B |        0.38 |
+| ClosurePipeline     | Transient       |  86.756 ns | 0.2986 ns |  0.9863 ns |  86.654 ns |  0.32 |    0.01 |    6 | 0.0057 |      96 B |        0.30 |
+| ReentrantPipeline   | Transient       |  96.837 ns | 0.2792 ns |  0.9145 ns |  96.707 ns |  0.35 |    0.01 |    7 | 0.0100 |     168 B |        0.53 |
+| TypedEntry          | Transient       |  33.554 ns | 0.7984 ns |  2.5462 ns |  32.617 ns |  0.12 |    0.01 |    3 | 0.0057 |      96 B |        0.30 |
+| MediatR             | Transient       |  48.826 ns | 0.4102 ns |  1.3549 ns |  48.478 ns |  0.18 |    0.01 |    4 | 0.0119 |     200 B |        0.62 |
+| DirectViaInterface  | Transient       |   4.428 ns | 0.0771 ns |  0.2470 ns |   4.344 ns |  0.02 |    0.00 |    1 | 0.0043 |      72 B |        0.23 |
+| ScopeOnly           | Transient       |  58.779 ns | 0.7321 ns |  2.4183 ns |  58.817 ns |  0.21 |    0.01 |    5 | 0.0176 |     296 B |        0.93 |

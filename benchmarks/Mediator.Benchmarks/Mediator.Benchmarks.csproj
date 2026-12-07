@@ -5,17 +5,30 @@
         <TargetFramework>net10.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
-    </PropertyGroup>
+      <UserSecretsId>449e7c67-943d-4c3c-8b65-c9096b46a441</UserSecretsId>
+  </PropertyGroup>
 
     <ItemGroup>
       <ProjectReference Include="..\..\src\Mediator.Baseline\Mediator.Baseline.csproj" />
       <ProjectReference Include="..\..\src\Mediator.ClosurePipeline\Mediator.ClosurePipeline.csproj" />
       <ProjectReference Include="..\..\src\Mediator.HandlerInvokerCache\Mediator.HandlerInvokerCache.csproj" />
       <ProjectReference Include="..\..\src\Mediator.ReentrantPipeline\Mediator.ReentrantPipeline.csproj" />
+      <ProjectReference Include="..\..\tests\Mediator.TypedEntry.Tests\Mediator.TypedEntry.Tests.csproj" />
     </ItemGroup>
 
     <ItemGroup>
       <PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
+      <PackageReference Include="MediatR" Version="15.0.0" />
+      <PackageReference Include="Microsoft.Extensions.Configuration" Version="11.0.0" />
+      <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="11.0.0" />
+      <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="11.0.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Compile Remove="Benchmarks\FirstInvocation.cs" />
+      <Compile Remove="Benchmarks\FirstRequest.cs" />
+      <Compile Remove="Benchmarks\WarmStart.cs" />
+      <Compile Remove="Benchmarks\ConcurrentSend.cs" />
     </ItemGroup>
 
 </Project>

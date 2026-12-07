@@ -1,6 +1,6 @@
 using Mediator.Core.Pipelines;
 
-namespace Mediator.Benchmarks.TestData;
+namespace Mediator.Benchmarks.TestData.CustomMediator;
 
 public sealed class NoOpPipelineBehavior
     : IPipelineBehavior<PipelineBehaviorsTestRequest, int>
