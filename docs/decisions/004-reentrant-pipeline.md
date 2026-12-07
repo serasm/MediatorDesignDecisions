@@ -85,9 +85,8 @@ The experiment demonstrated that replacing closures with explicit continuation o
 In practice, ClosurePipeline achieved better throughput while allocating less memory.
 
 The primary value of ReentrantPipeline is educational:
-
 - documenting an alternative execution strategy
 - validating performance assumptions through measurement
 - highlighting the importance of benchmarking before adopting a more complex design
 
-ClosurePipeline remains the preferred implementation.
+The findings from this experiment influenced later iterations of the project, particularly the search for pipeline execution models that could improve performance without introducing additional continuation objects.

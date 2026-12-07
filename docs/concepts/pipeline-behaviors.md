@@ -39,7 +39,7 @@ public interface IPipelineBehavior<TRequest, TResponse>
 
 ## Project Implementations
 
-This project contains two different pipeline execution strategies:
+This project contains three different pipeline execution strategies:
 
 ### ClosurePipeline
 
@@ -69,8 +69,19 @@ Disadvantages:
 - Additional object allocations
 - Worse benchmark results
 
+### TypedEntry
+Uses a strongly typed dispatch model and a shared-index pipeline runner.
+
+Advantages:
+- Best benchmark results
+- Lowest allocation footprint
+- Best scalability
+
+Disadvantages:
+- Highest implementation complexity
+- Multiple abstraction layers
+- More difficult to understand than ClosurePipeline
+
 ## Lessons
 
 An explicit execution model is not automatically faster.
-
-The ClosurePipeline implementation consistently outperformed ReentrantPipeline in every benchmark scenario involving multiple pipeline behaviors.

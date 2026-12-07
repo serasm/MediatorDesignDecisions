@@ -1,6 +1,6 @@
 # Architecture Overview
 
-The repository contains four mediator implementations that represent subsequent design iterations.
+The repository contains five mediator implementations that represent subsequent design iterations.
 
 ## Baseline
 
@@ -64,8 +64,37 @@ Characteristics:
 - Larger allocation footprint
 - Slower than ClosurePipeline
 
+## TypedEntry
+Goal:
+Eliminate runtime reflection and reduce pipeline overhead to the minimum possible level.
+
+Execution strategy:
+
+- Typed request entries
+- Strongly typed dispatch path
+- Shared-index pipeline execution
+- Reflection only during creation
+
+Characteristics:
+
+- Fastest implementation in the repository
+- Lowest allocation footprint
+- Best pipeline scalability
+- Most specialized design
+
 ## Final Conclusion
 
-If pipeline behaviors are not required, HandlerInvokerCache provides the best balance between complexity and performance.
+The project gradually evolded from a reflection-based mediator to strongly typed dispatch models.
 
-If pipeline behaviors are required, ClosurePipeline is the preferred implementation based on benchmark results.
+Benchmark results show three major milestones:
+1. HandlerInvokerCache removes most reflection overhead
+2. ClosurePipeline introduces efficient behavior pipelines
+3. TypedEntry achieves the best overall balance between throughput, allocation and scalability
+
+There is no single universally best implementation.
+
+For simple request dispatching, HandlerInvokerCache remains an effective optimization.
+
+If runtime performance is the primary objective, TypedEntry is the strongest choice.
+
+If maintainability, readability and architectural simplicity are more important, ClosurePipeline provides the best overall trade-off.
