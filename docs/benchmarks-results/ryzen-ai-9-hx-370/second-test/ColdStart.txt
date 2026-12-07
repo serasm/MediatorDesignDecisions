@@ -1,0 +1,20 @@
+```
+
+BenchmarkDotNet v0.15.8, Linux CachyOS
+AMD Ryzen AI 9 HX 370 w/ Radeon 890M, 1 CPU, 24 logical and 12 physical cores
+.NET SDK 10.0.114
+  [Host]     : .NET 10.0.14 (10.0.14, 42.42.42.42424), X64 RyuJIT x86-64-v4
+  Job-RUCBQY : .NET 10.0.14 (10.0.14, 42.42.42.42424), X64 RyuJIT x86-64-v4
+
+IterationCount=1  LaunchCount=15  RunStrategy=ColdStart  
+WarmupCount=0  
+
+```
+| Method              | Mean       | Error       | StdDev      | Ratio | RatioSD | Rank | Allocated | Alloc Ratio |
+|-------------------- |-----------:|------------:|------------:|------:|--------:|-----:|----------:|------------:|
+| Baseline            |   799.7 μs |   142.49 μs |   133.29 μs |  1.02 |    0.20 |    1 |    1152 B |        1.00 |
+| HandlerInvokerCache | 6,454.7 μs | 1,289.19 μs | 1,205.91 μs |  8.21 |    1.74 |    4 |     160 B |        0.14 |
+| ClosurePipeline     | 3,630.2 μs |   852.58 μs |   797.50 μs |  4.62 |    1.11 |    3 |     160 B |        0.14 |
+| ReentrantPipeline   | 8,406.1 μs |   641.61 μs |   600.16 μs | 10.70 |    1.38 |    5 |     232 B |        0.20 |
+| TypedEntry          | 1,354.4 μs |   210.72 μs |   197.10 μs |  1.72 |    0.31 |    2 |      72 B |        0.06 |
+| MediatR             | 1,194.4 μs |    16.50 μs |    15.44 μs |  1.52 |    0.17 |    2 |     240 B |        0.21 |
