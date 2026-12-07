@@ -63,6 +63,17 @@ Purpose:
 - Build pipeline execution chain once
 - Reuse for all future requests
 
+### RequestEntryCache
+Stores strongly typed request entries.
+
+```csharp
+ConcurrentDictionary<Type, object>
+```
+
+Purpose:
+- Create request entries once
+- Reuse dispatch strategy for all future requests
+
 ## Why Not Dictionary?
 
 Multiple requests can execute simultaneously.

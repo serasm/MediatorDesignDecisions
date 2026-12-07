@@ -30,3 +30,11 @@ Request
 → Resolve pipeline chain
 → Execute reentrant continuation chain
 → Execute handler
+
+## TypedEntry
+Request 
+→ Lookup RequestEntry 
+→ Resolve typed handler 
+→ Resolve behaviors (if any) 
+→ Execute SharedIndexPipelineRunner 
+→ Execute handler

@@ -7,7 +7,6 @@ Accepted
 ## Context
 
 The mediator needed support for pipeline behaviors similar to those used in MediatR.
-
 A middleware-like execution chain was required.
 
 ## Decision
@@ -41,4 +40,13 @@ The next step in the chain is represented by a captured delegate.
 
 ## Outcome
 
-ClosurePipeline became the reference implementation for all pipeline-related benchmarks.
+ClosurePipeline became the first complete pipeline-enabled implementation in the project.
+
+The design provided an excellent balance between:
+- implementation simplicity
+- maintainability
+- runtime performance
+
+Subsequent experiments demonstrated that the closure-based model was significantly more efficient than expected and remained competitive even against more specialized implementations.
+
+ClosurePipeline became the reference point for all later pipeline experiments.

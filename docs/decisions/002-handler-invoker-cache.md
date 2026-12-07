@@ -78,3 +78,4 @@ Cons:
 ## Outcome
 
 This optimization delivered the largest performance improvement in the project while maintaining reasonable complexity.
+The benchmark results showed that removing repeated reflection had a significantly larger impact than any subsequent micro-optimizations explored later in the project.
